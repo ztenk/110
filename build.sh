@@ -227,6 +227,6 @@ EOF
 chmod +x ../env.sh && ../env.sh cargo build --release
 [ -f "./mkimage.sh" ] && chmod +x ./mkimage.sh && ./mkimage.sh
 cd "$GITHUB_WORKSPACE" && mkdir -p out_bins
-SG=$(find ~/esp-idf-v6.1 -name "spiffsgen.py" | head -n 1)
+SG=$(find "$IDF_PATH" -name "spiffsgen.py" | head -n 1)
 [ -n "$SG" ] && python3 "$SG" 0xB0000 workspace/esp32-euicc/third_party/onomondo-uicc/files out_bins/uicc_fs.bin
 find workspace/esp32-euicc -maxdepth 4 -name "*.bin" -exec cp {} out_bins/ \;
