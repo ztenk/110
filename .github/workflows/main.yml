@@ -9,17 +9,22 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - name: Install Tools & Build
+
+      - name: Setup ESP-IDF v6.1
+        uses: espressif/esp-idf-ci-action@v1
+        with:
+          esp_idf_version: v6.1
+          target: esp32s3
+
+      - name: Setup Rust Xtensa & Build
         run: |
-          sudo apt-get update && sudo apt-get install -y git wget flex bison gperf python3 python3-pip python3-venv cmake ninja-build ccache libffi-dev libssl-dev dfu-util libusb-1.0-0 curl build-essential pkg-config libudev-dev
-          git clone -b v6.1 --recursive --depth 1 https://github.com ~/esp-idf-v6.1
-          ~/esp-idf-v6.1/install.sh esp32s3
+          sudo apt-get update && sudo apt-get install -y libudev-dev pkg-config
           curl --proto '=https' --tlsv1.2 -sSf https://rustup.rs | sh -s -- -y
           ~/.cargo/bin/cargo install espup --locked
           ~/.cargo/bin/espup install --targets esp32s3 --std
           source $HOME/export-esp.sh
-          source ~/esp-idf-v6.1/export.sh
           chmod +x build.sh && ./build.sh
+
       - uses: actions/upload-artifact@v4
         with:
           name: esp32s3-dual-sim-bins
